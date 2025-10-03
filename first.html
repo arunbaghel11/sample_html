@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Hello from EC2 🎉</title>
+  <style>
+    :root { --bg: #0b1220; --card: #111a2b; --text: #e6eef8; --muted: #a8b3c7; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji"; background: radial-gradient(1200px 600px at 10% 10%, #0f1830, #0b1220) fixed; color: var(--text); }
+    header { padding: 48px 20px 20px; text-align: center; }
+    header h1 { font-size: clamp(28px, 4vw, 44px); margin: 0 0 10px; letter-spacing: 0.5px; }
+    header p { margin: 0; color: var(--muted); }
+    main { max-width: 880px; margin: 24px auto 48px; padding: 0 20px; }
+    .card { background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02)); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 24px; box-shadow: 0 10px 30px rgba(0,0,0,0.25); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 16px; }
+    .tile { padding: 16px; border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; background: rgba(17,26,43,0.6); }
+    code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; background: #0f172a; color: #cbd5e1; border-radius: 8px; }
+    pre { padding: 12px; overflow-x: auto; }
+    a { color: #7dd3fc; text-decoration: none; }
+    footer { text-align: center; padding: 28px 12px 40px; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🚀 Deployed on Amazon EC2</h1>
+    <p>If you can see this page, your EC2 web server is live.</p>
+  </header>
+  <main>
+    <div class="card">
+      <h2>What is this?</h2>
+      <p>A super-simple static site you can drop into <code>/usr/share/nginx/html/index.html</code> on an EC2 instance running NGINX.</p>
+
+      <div class="grid">
+        <div class="tile">
+          <h3>Quick check</h3>
+          <ul>
+            <li>Port <b>80</b> open in the Security Group</li>
+            <li>NGINX service is <b>running</b></li>
+            <li>Use the instance <b>Public IPv4</b> to view</li>
+          </ul>
+        </div>
+        <div class="tile">
+          <h3>Next steps</h3>
+          <ul>
+            <li>Add your own HTML, CSS, and JS</li>
+            <li>Point a domain via Route 53</li>
+            <li>Enable HTTPS with Certbot</li>
+          </ul>
+        </div>
+      </div>
+
+      <h2 style="margin-top:20px;">Health probe</h2>
+      <pre>/healthz → 200 OK</pre>
+    </div>
+  </main>
+  <footer>
+    Made with ♥ for a quick EC2 demo.
+  </footer>
+
+  <!-- Minimal health endpoint for load balancers -->
+  <script>
+    // Simple client-side health route simulation for demos
+    if (location.pathname === '/healthz') {
+      document.body.innerHTML = '<pre style="padding:24px">OK</pre>';
+      document.title = '200 OK';
+    }
+  </script>
+</body>
+</html>
